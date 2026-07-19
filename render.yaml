@@ -2,9 +2,12 @@ services:
   - type: web
     name: tasmel-sweets
     runtime: static
-    buildCommand: echo "No build step required"
-    staticPublishPath: .
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
     autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 24.18.0
     headers:
       - path: /*
         name: X-Frame-Options
